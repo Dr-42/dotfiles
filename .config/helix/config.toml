@@ -2,6 +2,7 @@ theme = "github_dark_transparent"
 
 [editor]
 line-number = "relative"
+soft-wrap.enable = true
 bufferline = "multiple"      # EQUIVALENT: mini.tabline
 true-color = true
 color-modes = true           # Color the statusline based on mode (matches your explicit mode_hl)

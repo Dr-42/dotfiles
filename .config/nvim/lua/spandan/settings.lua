@@ -37,8 +37,8 @@ setft({ "lalrpop" }, "lalrpop")
 -- Set c header file types
 setft({ "h" }, "c")
 
--- Set rust file types
-setft({ "syn" }, "synovium")
+-- Set syn file types
+setft({ "syn" }, "syn")
 
 -- hyprlang
 -- setft({ "hypr", "conf" }, "hyprlang")

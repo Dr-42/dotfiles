@@ -657,7 +657,7 @@ immutability=1
 plugin=org.kde.plasma.brightness
 
 [Containments][166][Applets][180][Configuration]
-PreloadWeight=27
+PreloadWeight=42
 
 [Containments][166][Applets][181]
 immutability=1
@@ -1204,7 +1204,7 @@ immutability=1
 plugin=org.dr42.analogclock
 
 [Containments][88][Applets][90][Configuration]
-PreloadWeight=95
+PreloadWeight=100
 popupHeight=400
 popupWidth=560
 
@@ -1224,11 +1224,11 @@ DialogHeight=540
 DialogWidth=720
 
 [Containments][88][General]
-positions={"1670x939":["2","15","desktop:/Endopath 24-04-2025-v0.0.2.pdf","0","13","desktop:/Rhino‑orbito‑cerebral mucormycosis.pdf","0","12","desktop:/LetItShine.pptx","1","11","desktop:/Urine_Microscopy.pptx","1","12","desktop:/Flow Cytometry Diagnostic Compilation.pdf","0","2","desktop:/2025-11-27-Iron.pdf","0","14","desktop:/Sleep ppt anim.pdf","1","13","desktop:/FNA_Gun_Moving_Mid_Part.stl","0","6","desktop:/dummy_13_v1_0_assembly_guide.pdf","0","1","desktop:/JC-2025_10_22_Final.pdf","1","14","desktop:/FNA-GUN-injector-nipro.stl","0","8","desktop:/Nitta_WST.pptx","0","11","desktop:/PiPico PinOut.png","0","0","desktop:/FNA_Gun_Side_rods.stl","0","7"],"1920x1080":["1","17","desktop:/dummy_13_v1_0_assembly_guide.pdf","0","1","desktop:/Sleep ppt anim.pdf","0","5","desktop:/2025-11-27-Iron.pdf","0","3","desktop:/Nature_Cytopathology_JournalClub.pptx","0","2","desktop:/JC-2025_10_22_Final.pdf","0","0","desktop:/Endopath 24-04-2025-v0.0.2.pdf","0","4","desktop:/Rhino‑orbito‑cerebral mucormycosis.pdf","0","6"],"3840x2160":["1","35"]}
+positions={"1670x939":["2","15","desktop:/FNA_Gun_Moving_Mid_Part.stl","0","6","desktop:/Urine_Microscopy.pptx","1","12","desktop:/PiPico PinOut.png","0","0","desktop:/Flow Cytometry Diagnostic Compilation.pdf","0","2","desktop:/Rhino‑orbito‑cerebral mucormycosis.pdf","0","12","desktop:/FNA-GUN-injector-nipro.stl","0","8","desktop:/JC-2025_10_22_Final.pdf","1","14","desktop:/LetItShine.pptx","1","11","desktop:/Sleep ppt anim.pdf","1","13","desktop:/Nitta_WST.pptx","0","11","desktop:/Endopath 24-04-2025-v0.0.2.pdf","0","13","desktop:/2025-11-27-Iron.pdf","0","14","desktop:/dummy_13_v1_0_assembly_guide.pdf","0","1","desktop:/FNA_Gun_Side_rods.stl","0","7"],"1920x1080":["1","17","desktop:/dummy_13_v1_0_assembly_guide.pdf","0","1","desktop:/Sleep ppt anim.pdf","0","5","desktop:/2025-11-27-Iron.pdf","0","3","desktop:/Nature_Cytopathology_JournalClub.pptx","0","2","desktop:/JC-2025_10_22_Final.pdf","0","0","desktop:/Endopath 24-04-2025-v0.0.2.pdf","0","4","desktop:/Rhino‑orbito‑cerebral mucormycosis.pdf","0","6"],"3840x2160":["1","35"]}
 sortMode=-1
 
 [Containments][88][Wallpaper][org.kde.slideshow][General]
-Image=file:///home/spandan/dotfiles/Wallpapers/Edge.jpg
+Image=file:///home/spandan/dotfiles/Wallpapers/Spiral Vortex.jpg
 SlidePaths=/home/spandan/dotfiles/Wallpapers/
 
 [Containments2Appletsts][100][Configuration][General]
@@ -1240,4 +1240,4 @@ panelWidgets=[{"id":5,"name":"org.kde.plasma.icontasks","title":"Icons-Only Task
 
 [ScreenMapping]
 itemsOnDisabledScreens=1,3e302bae-a441-4ec5-9e51-6b7a9fc71677,1,desktop:/Aditya
-screenMapping=desktop:/FNA_Gun_Moving_Mid_Part.stl,0,3e302bae-a441-4ec5-9e51-6b7a9fc71677,desktop:/Rhino‑orbito‑cerebral mucormycosis.pdf,0,3e302bae-a441-4ec5-9e51-6b7a9fc71677,desktop:/Flow Cytometry Diagnostic Compilation.docx.pdf,0,3e302bae-a441-4ec5-9e51-6b7a9fc71677,desktop:/PiPico PinOut.png,0,3e302bae-a441-4ec5-9e51-6b7a9fc71677,desktop:/Flow Cytometry Diagnostic Compilation.pdf,0,3e302bae-a441-4ec5-9e51-6b7a9fc71677,desktop:/Nitta_WST.pptx,0,3e302bae-a441-4ec5-9e51-6b7a9fc71677,desktop:/Endopath 24-04-2025-v0.0.2.pdf,0,3e302bae-a441-4ec5-9e51-6b7a9fc71677,desktop:/Sleep ppt anim.pdf,0,3e302bae-a441-4ec5-9e51-6b7a9fc71677,desktop:/LetItShine_PapFluoro_Stained.pptx,0,3e302bae-a441-4ec5-9e51-6b7a9fc71677,desktop:/FNA-GUN-injector-nipro.stl,0,3e302bae-a441-4ec5-9e51-6b7a9fc71677,desktop:/LetItShine.pptx,0,3e302bae-a441-4ec5-9e51-6b7a9fc71677,desktop:/Urine_Microscopy.pptx,0,3e302bae-a441-4ec5-9e51-6b7a9fc71677,desktop:/JC-2025_10_22_Final.pdf,0,3e302bae-a441-4ec5-9e51-6b7a9fc71677,desktop:/FNA_Gun_Side_rods.stl,0,3e302bae-a441-4ec5-9e51-6b7a9fc71677,desktop:/2025-11-27-Iron.pdf,0,3e302bae-a441-4ec5-9e51-6b7a9fc71677,desktop:/dummy_13_v1_0_assembly_guide.pdf,0,3e302bae-a441-4ec5-9e51-6b7a9fc71677
+screenMapping=desktop:/JC-2025_10_22_Final.pdf,0,3e302bae-a441-4ec5-9e51-6b7a9fc71677,desktop:/FNA_Gun_Side_rods.stl,0,3e302bae-a441-4ec5-9e51-6b7a9fc71677,desktop:/FNA-GUN-injector-nipro.stl,0,3e302bae-a441-4ec5-9e51-6b7a9fc71677,desktop:/LetItShine.pptx,0,3e302bae-a441-4ec5-9e51-6b7a9fc71677,desktop:/Urine_Microscopy.pptx,0,3e302bae-a441-4ec5-9e51-6b7a9fc71677,desktop:/2025-11-27-Iron.pdf,0,3e302bae-a441-4ec5-9e51-6b7a9fc71677,desktop:/Sleep ppt anim.pdf,0,3e302bae-a441-4ec5-9e51-6b7a9fc71677,desktop:/dummy_13_v1_0_assembly_guide.pdf,0,3e302bae-a441-4ec5-9e51-6b7a9fc71677,desktop:/Flow Cytometry Diagnostic Compilation.docx.pdf,0,3e302bae-a441-4ec5-9e51-6b7a9fc71677,desktop:/PiPico PinOut.png,0,3e302bae-a441-4ec5-9e51-6b7a9fc71677,desktop:/FNA_Gun_Moving_Mid_Part.stl,0,3e302bae-a441-4ec5-9e51-6b7a9fc71677,desktop:/Nitta_WST.pptx,0,3e302bae-a441-4ec5-9e51-6b7a9fc71677,desktop:/Rhino‑orbito‑cerebral mucormycosis.pdf,0,3e302bae-a441-4ec5-9e51-6b7a9fc71677,desktop:/Endopath 24-04-2025-v0.0.2.pdf,0,3e302bae-a441-4ec5-9e51-6b7a9fc71677,desktop:/LetItShine_PapFluoro_Stained.pptx,0,3e302bae-a441-4ec5-9e51-6b7a9fc71677,desktop:/Flow Cytometry Diagnostic Compilation.pdf,0,3e302bae-a441-4ec5-9e51-6b7a9fc71677

@@ -9,6 +9,7 @@ setopt appendhistory
 # Environment Variables
 export MANPAGER="nvim +Man!"
 export LS_COLORS="$LS_COLORS:ow=1;34:tw=1;34:"
+export EDITOR="nvim"
 
 # Aliases
 
@@ -49,3 +50,9 @@ SAVEHIST=100000
 bindkey '\e[H'  beginning-of-line
 bindkey '\e[F'  end-of-line
 bindkey '\e[3~' delete-char
+
+# Neo Agentic Shell Bridge
+neo() {
+  [ -f tools.json ] || cp "$HOME/.local/share/neo-bridge-tools.json" tools.json
+  neo-bridge
+}

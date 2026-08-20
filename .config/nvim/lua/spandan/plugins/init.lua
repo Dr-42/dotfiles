@@ -28,4 +28,5 @@ return {
 	-- require("spandan.plugins.zotcite"),
 	--require("spandan.plugins.ollama-copilot"),
 	require("spandan.plugins.parinfer"),
+	require("spandan.plugins.synergy"),
 }
