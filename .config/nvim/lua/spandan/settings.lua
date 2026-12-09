@@ -13,52 +13,51 @@ vim.g.have_nerd_font = true
 vim.o.fileformat = "unix"
 vim.o.fileformats = "unix,dos"
 
-local setft = function(exts, ft)
-	local mexts = {}
-	for _, ext in ipairs(exts) do
-		table.insert(mexts, "*." .. ext)
-	end
-	vim.api.nvim_create_autocmd({ "BufEnter", "BufWinEnter" }, {
-		pattern = mexts,
-		callback = function(_ev)
-			vim.bo.filetype = ft
-		end,
-	})
-end
+-- Filetype detection.
+-- vim.filetype.add() is the modern form: rules are consulted once during
+-- detection (and take priority over the built-in table) instead of firing
+-- autocmds on every BufEnter/BufWinEnter.
+vim.filetype.add({
+	extension = {
+		glsl = "glsl",
+		vert = "glsl",
+		frag = "glsl",
+		geom = "glsl",
+		comp = "glsl",
+		s = "nasm",
+		asm = "nasm",
+		ll = "llvm",
+		lalrpop = "lalrpop",
+		h = "c",
+		syn = "syn",
+		hypr = "hyprlang",
+		service = "systemd",
+		timer = "systemd",
+		socket = "systemd",
+		target = "systemd",
+		swap = "systemd",
+		automount = "systemd",
+	},
+	pattern = {
+		-- .conf files under any hypr/ directory (e.g. ~/.config/hypr/*.conf)
+		[".*/hypr/.*%.conf"] = "hyprlang",
+	},
+})
 
--- Set GLSL file types
-setft({ "glsl", "vert", "frag", "geom", "comp" }, "glsl")
--- Set Assembly file types
-setft({ "s", "asm" }, "nasm")
--- Set llvmIR file types
-setft({ "ll" }, "llvm")
--- Set lalrpop file types
-setft({ "lalrpop" }, "lalrpop")
--- Set c header file types
-setft({ "h" }, "c")
-
--- Set syn file types
-setft({ "syn" }, "syn")
-
--- hyprlang
--- setft({ "hypr", "conf" }, "hyprlang")
--- Check if the file path contains hypr
-if string.find(vim.fn.expand("%:p"), "hypr") then
-	setft({ "hypr", "conf" }, "hyprlang")
-end
-
--- systemd
-setft({ "service", "timer", "socket", "target", "swap", "automount" }, "systemd")
-
--- Set highlight on search
-vim.o.hlsearch = false
+-- .syn buffers use the bundled legacy syntax file (syntax/syn.vim).
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = "syn",
+	callback = function(args)
+		vim.bo[args.buf].syntax = "syn"
+	end,
+})
 
 -- Make line numbers with relative line numbers
 vim.opt.number = true -- Line numbers
 vim.opt.relativenumber = true -- Relative line numbers
 
 vim.opt.cursorline = true -- Highlight current line
-vim.opt.wrap = true -- Don't wrap lines
+vim.opt.wrap = true -- Wrap long lines
 vim.opt.scrolloff = 10 -- Keep 10 lines above/below cursor
 vim.opt.sidescrolloff = 8 -- Keep 8 columns left/right of cursor
 
@@ -73,7 +72,7 @@ vim.opt.autoindent = true -- Copy indent from current line
 -- Search settings
 vim.opt.ignorecase = true -- Case insensitive search
 vim.opt.smartcase = true -- Case sensitive if uppercase in search
-vim.opt.hlsearch = true -- Don't highlight search results
+vim.opt.hlsearch = true -- Highlight search results
 vim.opt.incsearch = true -- Show matches as you type
 
 vim.opt.colorcolumn = "100" -- Show column at 100 characters
@@ -94,9 +93,9 @@ vim.opt.undodir = undodir -- Undo directory
 vim.opt.undofile = true -- Persistent undo for every file edited
 
 vim.opt.updatetime = 250 -- Faster completion (consolidated to 250)
-vim.opt.timeoutlen = 500 -- Key timeout duration
 vim.opt.ttimeoutlen = 0 -- Key code timeout
-vim.opt.autowrite = true -- Don't auto save
+vim.opt.autowrite = true -- Auto-save before :next/:edit/etc.
+-- (timeoutlen is owned by which-key.lua)
 
 -- Autoreload files changed outside vim
 vim.opt.autoread = true
@@ -154,20 +153,11 @@ vim.o.foldmethod = "indent"
 vim.o.foldlevelstart = 99
 
 -- Hide line numbers in terminal windows
-vim.cmd([[ au TermOpen term://* setlocal nonumber norelativenumber | setfiletype terminal ]])
-
--- Center screen when jumping
-vim.keymap.set("n", "n", "nzzzv", { desc = "Next search result (centered)" })
-vim.keymap.set("n", "N", "Nzzzv", { desc = "Previous search result (centered)" })
-vim.keymap.set("n", "<C-d>", "<C-d>zz", { desc = "Half page down (centered)" })
-vim.keymap.set("n", "<C-u>", "<C-u>zz", { desc = "Half page up (centered)" })
-
--- Move lines up/down
-vim.keymap.set("n", "<A-j>", ":m .+1<CR>==", { desc = "Move line down" })
-vim.keymap.set("n", "<A-k>", ":m .-2<CR>==", { desc = "Move line up" })
-vim.keymap.set("v", "<A-j>", ":m '>+1<CR>gv=gv", { desc = "Move selection down" })
-vim.keymap.set("v", "<A-k>", ":m '<-2<CR>gv=gv", { desc = "Move selection up" })
-
--- Better indenting in visual mode
-vim.keymap.set("v", "<", "<gv", { desc = "Indent left and reselect" })
-vim.keymap.set("v", ">", ">gv", { desc = "Indent right and reselect" })
+vim.api.nvim_create_autocmd("TermOpen", {
+	pattern = "term://*",
+	callback = function()
+		vim.opt_local.number = false
+		vim.opt_local.relativenumber = false
+		vim.bo.filetype = "terminal"
+	end,
+})

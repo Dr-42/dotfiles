@@ -1,113 +1,51 @@
-# dotfiles/.config/nvim
+# nvim config
 
-<a href="https://dotfyle.com/Dr-42/dotfiles-config-nvim"><img src="https://dotfyle.com/Dr-42/dotfiles-config-nvim/badges/plugins?style=flat" /></a>
-<a href="https://dotfyle.com/Dr-42/dotfiles-config-nvim"><img src="https://dotfyle.com/Dr-42/dotfiles-config-nvim/badges/leaderkey?style=flat" /></a>
-<a href="https://dotfyle.com/Dr-42/dotfiles-config-nvim"><img src="https://dotfyle.com/Dr-42/dotfiles-config-nvim/badges/plugin-manager?style=flat" /></a>
+Lazy-loaded config under `lua/spandan/`, entry point `init.lua`.
 
+## Requirements
 
-## Install Instructions
+- **Neovim 0.12+** (the treesitter `main` branch and the native
+  `vim.lsp.config`/`vim.lsp.enable` API both target 0.12; older versions
+  are not supported)
+- A C compiler, `tar`, `curl`, and [tree-sitter-cli][ts-cli] on `PATH`
+  (needed to build tree-sitter parsers)
+- A Nerd Font
+- Optional, depending on what you use: `mpv`, `pandoc` + a Zotero CSL setup,
+  `cargo` (parinfer-rust), `make` (telescope-fzf-native)
 
- > Install requires Neovim 0.9+. Always review the code before installing a configuration.
+[ts-cli]: https://github.com/tree-sitter/tree-sitter/blob/master/crates/cli/README.md
 
-Clone the repository and install the plugins:
+## Layout
 
-```sh
-git clone git@github.com:Dr-42/dotfiles ~/.config/Dr-42/dotfiles
+```
+init.lua                  -> require("spandan")
+lua/spandan/
+  init.lua                boot order: lazystrap -> settings -> plugins -> keymaps
+  lazystrap.lua           bootstraps lazy.nvim
+  settings.lua            options + filetype detection
+  keymaps.lua             all keymaps
+  terminal.lua            floating terminal (<leader>tl)
+  theme.lua               colorscheme (rose-pine)
+  lazyui.lua              lazy.nvim UI icons
+  plugins/                one file per plugin group; plugins/init.lua lists them
 ```
 
-Open Neovim with this config:
+Disabled extras (copilot, hardtime, ollama-copilot) stay in `plugins/` and
+can be re-enabled by uncommenting their `require()` in `plugins/init.lua`.
+
+## First run
 
 ```sh
-NVIM_APPNAME=Dr-42/dotfiles/.config/nvim nvim
+nvim            # lazy.nvim bootstraps itself, then installs all plugins
 ```
 
-## Plugins
+`lazy-lock.json` pins every plugin to a commit verified against Neovim
+0.12.7. Restore exact versions with `:Lazy restore`.
 
-### colorscheme
+## Notes
 
-+ [catppuccin/nvim](https://dotfyle.com/plugins/catppuccin/nvim)
-+ [rebelot/kanagawa.nvim](https://dotfyle.com/plugins/rebelot/kanagawa.nvim)
-+ [rose-pine/neovim](https://dotfyle.com/plugins/rose-pine/neovim)
-+ [projekt0n/github-nvim-theme](https://dotfyle.com/plugins/projekt0n/github-nvim-theme)
-+ [bluz71/vim-nightfly-colors](https://dotfyle.com/plugins/bluz71/vim-nightfly-colors)
-+ [folke/tokyonight.nvim](https://dotfyle.com/plugins/folke/tokyonight.nvim)
-+ [neanias/everforest-nvim](https://dotfyle.com/plugins/neanias/everforest-nvim)
-+ [EdenEast/nightfox.nvim](https://dotfyle.com/plugins/EdenEast/nightfox.nvim)
-### comment
-
-+ [numToStr/Comment.nvim](https://dotfyle.com/plugins/numToStr/Comment.nvim)
-+ [folke/todo-comments.nvim](https://dotfyle.com/plugins/folke/todo-comments.nvim)
-### completion
-
-+ [simrat39/rust-tools.nvim](https://dotfyle.com/plugins/simrat39/rust-tools.nvim)
-+ [hrsh7th/nvim-cmp](https://dotfyle.com/plugins/hrsh7th/nvim-cmp)
-+ [iguanacucumber/magazine.nvim](https://dotfyle.com/plugins/iguanacucumber/magazine.nvim)
-### debugging
-
-+ [theHamsta/nvim-dap-virtual-text](https://dotfyle.com/plugins/theHamsta/nvim-dap-virtual-text)
-+ [mfussenegger/nvim-dap](https://dotfyle.com/plugins/mfussenegger/nvim-dap)
-+ [rcarriga/nvim-dap-ui](https://dotfyle.com/plugins/rcarriga/nvim-dap-ui)
-### file-explorer
-
-+ [nvim-tree/nvim-tree.lua](https://dotfyle.com/plugins/nvim-tree/nvim-tree.lua)
-+ [stevearc/oil.nvim](https://dotfyle.com/plugins/stevearc/oil.nvim)
-### formatting
-
-+ [elentok/format-on-save.nvim](https://dotfyle.com/plugins/elentok/format-on-save.nvim)
-### fuzzy-finder
-
-+ [nvim-telescope/telescope.nvim](https://dotfyle.com/plugins/nvim-telescope/telescope.nvim)
-### git
-
-+ [lewis6991/gitsigns.nvim](https://dotfyle.com/plugins/lewis6991/gitsigns.nvim)
-### icon
-
-+ [nvim-tree/nvim-web-devicons](https://dotfyle.com/plugins/nvim-tree/nvim-web-devicons)
-### indent
-
-+ [lukas-reineke/indent-blankline.nvim](https://dotfyle.com/plugins/lukas-reineke/indent-blankline.nvim)
-### keybinding
-
-+ [folke/which-key.nvim](https://dotfyle.com/plugins/folke/which-key.nvim)
-### lsp
-
-+ [j-hui/fidget.nvim](https://dotfyle.com/plugins/j-hui/fidget.nvim)
-+ [neovim/nvim-lspconfig](https://dotfyle.com/plugins/neovim/nvim-lspconfig)
-### lsp-installer
-
-+ [williamboman/mason.nvim](https://dotfyle.com/plugins/williamboman/mason.nvim)
-### nvim-dev
-
-+ [MunifTanjim/nui.nvim](https://dotfyle.com/plugins/MunifTanjim/nui.nvim)
-+ [nvim-lua/plenary.nvim](https://dotfyle.com/plugins/nvim-lua/plenary.nvim)
-+ [folke/neodev.nvim](https://dotfyle.com/plugins/folke/neodev.nvim)
-### plugin-manager
-
-+ [folke/lazy.nvim](https://dotfyle.com/plugins/folke/lazy.nvim)
-### programming-languages-support
-
-+ [akinsho/flutter-tools.nvim](https://dotfyle.com/plugins/akinsho/flutter-tools.nvim)
-### snippet
-
-+ [L3MON4D3/LuaSnip](https://dotfyle.com/plugins/L3MON4D3/LuaSnip)
-### syntax
-
-+ [nvim-treesitter/nvim-treesitter](https://dotfyle.com/plugins/nvim-treesitter/nvim-treesitter)
-+ [nvim-treesitter/nvim-treesitter-textobjects](https://dotfyle.com/plugins/nvim-treesitter/nvim-treesitter-textobjects)
-### utility
-
-+ [stevearc/dressing.nvim](https://dotfyle.com/plugins/stevearc/dressing.nvim)
-+ [rcarriga/nvim-notify](https://dotfyle.com/plugins/rcarriga/nvim-notify)
-+ [folke/noice.nvim](https://dotfyle.com/plugins/folke/noice.nvim)
-+ [wojciech-kulik/xcodebuild.nvim](https://dotfyle.com/plugins/wojciech-kulik/xcodebuild.nvim)
-+ [Dr-42/error-jump.nvim](https://dotfyle.com/plugins/Dr-42/error-jump.nvim)
-+ [echasnovski/mini.nvim](https://dotfyle.com/plugins/echasnovski/mini.nvim)
-### workflow
-
-+ [m4xshen/hardtime.nvim](https://dotfyle.com/plugins/m4xshen/hardtime.nvim)
-## Language Servers
-
-+ clangd
-
-
- This readme was generated by [Dotfyle](https://dotfyle.com)
+- `.syn` files use the bundled legacy syntax file (`syntax/syn.vim`).
+  There is no LSP or tree-sitter parser for Synergy yet; `synergyc`
+  currently has no `lsp` subcommand.
+- Formatting is handled by conform.nvim (see `plugins/lspaddons.lua`);
+  LSP servers are managed through mason + the native `vim.lsp.config` API.

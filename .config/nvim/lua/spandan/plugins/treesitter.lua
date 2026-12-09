@@ -1,12 +1,17 @@
+-- nvim-treesitter `main` branch: a minimal installer for tree-sitter parsers
+-- plus the query collection. It is a full rewrite of the old master branch
+-- and requires Neovim 0.12+, tar/curl, a C compiler, and tree-sitter-cli on
+-- PATH. Highlighting itself is native Neovim (vim.treesitter.start); this
+-- plugin only supplies parsers and queries.
+-- See https://github.com/nvim-treesitter/nvim-treesitter (main branch).
 return {
 	"nvim-treesitter/nvim-treesitter",
-	lazy = false,
-	priority = 1000,
-	build = ":TSUpdate",
+	lazy = false, -- the main branch does not support lazy-loading
+	build = ":TSUpdate", -- keep installed parsers in sync with the plugin
 
 	config = function()
-		-- 3. Install missing standard parsers automatically
 		local ts = require("nvim-treesitter")
+
 		local required_parsers = {
 			"c",
 			"cpp",
@@ -21,19 +26,6 @@ return {
 			"markdown_inline",
 		}
 
-		vim.api.nvim_create_autocmd("User", {
-			pattern = "TSUpdate",
-			callback = function()
-				require("nvim-treesitter.parsers").synovium = {
-					install_info = {
-						path = "/home/spandan/Projects/probe/tree-sitter-synovium",
-						-- optional entries:
-						queries = "/home/spandan/Projects/probe/tree-sitter-synovium/queries", -- also install queries from given directory
-					},
-				}
-			end,
-		})
-
 		local installed = ts.get_installed()
 		local missing = vim.iter(required_parsers)
 			:filter(function(p)
@@ -42,15 +34,14 @@ return {
 			:totable()
 
 		if #missing > 0 then
-			ts.install(missing)
+			ts.install(missing) -- async; parsers compile in the background
 		end
 
-		-- 4. Enable highlighting using native Neovim APIs
+		-- Enable highlighting natively. pcall falls back to regex syntax
+		-- when no parser exists for the buffer's filetype.
 		vim.api.nvim_create_autocmd("FileType", {
 			pattern = "*",
 			callback = function(args)
-				-- pcall safely attempts to start treesitter.
-				-- If a parser doesn't exist for the filetype, it silently falls back to standard regex syntax.
 				pcall(vim.treesitter.start, args.buf)
 			end,
 		})

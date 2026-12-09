@@ -10,6 +10,22 @@ function M.keymaps()
 	-- See `:help vim.keymap.set()`
 	vim.keymap.set({ "n", "v" }, "<Space>", "<Nop>", { silent = true })
 
+	-- Center the screen when jumping around search results and the page
+	vim.keymap.set("n", "n", "nzzzv", { desc = "Next search result (centered)" })
+	vim.keymap.set("n", "N", "Nzzzv", { desc = "Previous search result (centered)" })
+	vim.keymap.set("n", "<C-d>", "<C-d>zz", { desc = "Half page down (centered)" })
+	vim.keymap.set("n", "<C-u>", "<C-u>zz", { desc = "Half page up (centered)" })
+
+	-- Move lines/selections up and down with Alt+j/k
+	vim.keymap.set("n", "<A-j>", ":m .+1<CR>==", { desc = "Move line down" })
+	vim.keymap.set("n", "<A-k>", ":m .-2<CR>==", { desc = "Move line up" })
+	vim.keymap.set("v", "<A-j>", ":m '>+1<CR>gv=gv", { desc = "Move selection down" })
+	vim.keymap.set("v", "<A-k>", ":m '<-2<CR>gv=gv", { desc = "Move selection up" })
+
+	-- Better indenting in visual mode (stay selected)
+	vim.keymap.set("v", "<", "<gv", { desc = "Indent left and reselect" })
+	vim.keymap.set("v", ">", ">gv", { desc = "Indent right and reselect" })
+
 	-- Remap for dealing with word wrap
 	vim.keymap.set("n", "k", "v:count == 0 ? 'gk' : 'k'", { expr = true, silent = true })
 	vim.keymap.set("n", "j", "v:count == 0 ? 'gj' : 'j'", { expr = true, silent = true })
@@ -51,8 +67,13 @@ function M.keymaps()
 	vim.keymap.set("n", "<leader>ec", require("error-jump").compile, { desc = "[E]rror [C]ompile" })
 
 	-- Diagnostic keymaps
-	vim.keymap.set("n", "[d", vim.diagnostic.goto_prev)
-	vim.keymap.set("n", "]d", vim.diagnostic.goto_next)
+	-- (vim.diagnostic.jump is the 0.11+ replacement for goto_prev/goto_next)
+	vim.keymap.set("n", "[d", function()
+		vim.diagnostic.jump({ count = -1, float = true })
+	end, { desc = "Previous diagnostic" })
+	vim.keymap.set("n", "]d", function()
+		vim.diagnostic.jump({ count = 1, float = true })
+	end, { desc = "Next diagnostic" })
 	vim.keymap.set("n", "<leader>e", vim.diagnostic.open_float)
 	vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist)
 

@@ -2,12 +2,11 @@ return {
   {
     "rcarriga/nvim-dap-ui",
     dependencies = {
-      "williamboman/mason.nvim",
+      "mason-org/mason.nvim",
       "jay-babu/mason-nvim-dap.nvim",
       "mfussenegger/nvim-dap",
       "nvim-neotest/nvim-nio",
       "theHamsta/nvim-dap-virtual-text",
-      "nvim-telescope/telescope-dap.nvim"
     },
     config = function()
       local dap = require('dap')
@@ -15,24 +14,24 @@ return {
 
       -- set up nvim-dap-ui
       require('dapui').setup()
-      require('mason').setup()
+      -- (mason is set up by the lspaddons spec)
       require("mason-nvim-dap").setup({
         ensure_installed = { 'cppdbg' },
         automatic_installation = false,
       })
 
       -- Keymaps
-      vim.api.nvim_set_keymap('n', '<leader>dc', '<Cmd>lua require"dap".continue()<CR>', { desc = '[D]AP [C]ontinue' })
-      vim.api.nvim_set_keymap('n', '<leader>ds', '<Cmd>lua require"dap".step_over()<CR>', { desc = '[D]AP [S]tep over' })
-      vim.api.nvim_set_keymap('n', '<leader>di', '<Cmd>lua require"dap".step_into()<CR>', { desc = '[D]AP Step [I]nto' })
-      vim.api.nvim_set_keymap('n', '<leader>do', '<Cmd>lua require"dap".step_out()<CR>', { desc = '[D]AP Step [O]ut' })
-      vim.api.nvim_set_keymap('n', '<leader>db', '<Cmd>lua require"dap".toggle_breakpoint()<CR>',
+      vim.keymap.set('n', '<leader>dc', '<Cmd>lua require"dap".continue()<CR>', { desc = '[D]AP [C]ontinue' })
+      vim.keymap.set('n', '<leader>ds', '<Cmd>lua require"dap".step_over()<CR>', { desc = '[D]AP [S]tep over' })
+      vim.keymap.set('n', '<leader>di', '<Cmd>lua require"dap".step_into()<CR>', { desc = '[D]AP Step [I]nto' })
+      vim.keymap.set('n', '<leader>do', '<Cmd>lua require"dap".step_out()<CR>', { desc = '[D]AP Step [O]ut' })
+      vim.keymap.set('n', '<leader>db', '<Cmd>lua require"dap".toggle_breakpoint()<CR>',
         { desc = '[D]AP [B]reakpoint toggle' })
-      vim.api.nvim_set_keymap('n', '<leader>dR', '<Cmd>lua require"dap".repl.open()<CR>', { desc = '[D]AP [R]epl' })
-      vim.api.nvim_set_keymap('n', '<leader>dl', '<Cmd>lua require"dap".run_last()<CR>', { desc = '[D]AP run [L]ast' })
+      vim.keymap.set('n', '<leader>dR', '<Cmd>lua require"dap".repl.open()<CR>', { desc = '[D]AP [R]epl' })
+      vim.keymap.set('n', '<leader>dl', '<Cmd>lua require"dap".run_last()<CR>', { desc = '[D]AP run [L]ast' })
 
       -- DapUI keymaps
-      vim.api.nvim_set_keymap('n', '<leader>dui', '<Cmd>lua require"dapui".toggle()<CR>', { desc = '[D]AP [U][I]' })
+      vim.keymap.set('n', '<leader>dui', '<Cmd>lua require"dapui".toggle()<CR>', { desc = '[D]AP [U][I]' })
 
       -- set dap icons
       vim.fn.sign_define('DapBreakpoint', { text = '🟥', texthl = '', linehl = '', numhl = '' })

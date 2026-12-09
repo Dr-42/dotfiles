@@ -1,4 +1,4 @@
--- terminal
+-- Floating terminal
 local terminal_state = {
 	buf = nil,
 	win = nil,
@@ -17,7 +17,7 @@ local function FloatingTerminal()
 	if not terminal_state.buf or not vim.api.nvim_buf_is_valid(terminal_state.buf) then
 		terminal_state.buf = vim.api.nvim_create_buf(false, true)
 		-- Set buffer options for better terminal experience
-		vim.api.nvim_buf_set_option(terminal_state.buf, "bufhidden", "hide")
+		vim.bo[terminal_state.buf].bufhidden = "hide"
 	end
 
 	-- Calculate window dimensions
@@ -38,14 +38,10 @@ local function FloatingTerminal()
 	})
 
 	-- Set transparency for the floating window
-	vim.api.nvim_win_set_option(terminal_state.win, "winblend", 0)
+	vim.wo[terminal_state.win].winblend = 0
 
 	-- Set transparent background for the window
-	vim.api.nvim_win_set_option(
-		terminal_state.win,
-		"winhighlight",
-		"Normal:FloatingTermNormal,FloatBorder:FloatingTermBorder"
-	)
+	vim.wo[terminal_state.win].winhighlight = "Normal:FloatingTermNormal,FloatBorder:FloatingTermBorder"
 
 	-- Define highlight groups for transparency
 	vim.api.nvim_set_hl(0, "FloatingTermNormal", { bg = "none" })
@@ -62,7 +58,10 @@ local function FloatingTerminal()
 	end
 
 	if not has_terminal then
-		vim.fn.termopen(os.getenv("SHELL"))
+		-- jobstart(..., { term = true }) is the 0.11+ replacement for
+		-- termopen(): spawns the shell in a PTY attached to the current
+		-- buffer (the floating terminal we just opened).
+		vim.fn.jobstart(vim.env.SHELL or vim.o.shell, { term = true })
 	end
 
 	terminal_state.is_open = true

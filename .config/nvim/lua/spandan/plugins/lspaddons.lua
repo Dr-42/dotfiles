@@ -1,16 +1,27 @@
 -- plugins/lsp.lua
 return {
+	-- Lua LSP for editing this config and plugins with full nvim API
+	-- completion. Replaces neodev.nvim, which is EOL.
+	{
+		"folke/lazydev.nvim",
+		ft = "lua",
+		opts = {
+			library = {
+				{ path = "${3rd}/luv/library", words = { "vim%.uv" } },
+			},
+		},
+	},
+
 	-- LSP Configuration & Plugins
 	{
 		"neovim/nvim-lspconfig",
 		dependencies = {
-			{ "williamboman/mason.nvim", config = true },
-			"williamboman/mason-lspconfig.nvim",
+			{ "mason-org/mason.nvim", config = true },
+			"mason-org/mason-lspconfig.nvim",
 			"WhoIsSethDaniel/mason-tool-installer.nvim",
-			{ "j-hui/fidget.nvim", opts = {} },
 			"hrsh7th/cmp-nvim-lsp",
-			{ "folke/neodev.nvim", opts = {} },
 		},
+		-- fidget.nvim is configured in spandan/plugins/fidget.lua
 		config = function()
 			-- LspAttach Autocmd for setting up keymaps and features per-buffer
 			vim.api.nvim_create_autocmd("LspAttach", {
