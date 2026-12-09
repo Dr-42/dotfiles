@@ -438,6 +438,7 @@
 #    # Hyprland
 #    # ─────────────────────────────
       hyprland
+      hyprlock # screen lock for the hypridle listeners
 
 # ─────────────────────────────
 # Android and Google Development
