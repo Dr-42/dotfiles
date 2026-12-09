@@ -56,7 +56,19 @@ Requirements beyond nvim itself: a C compiler, `tar`, `curl`, and
 
 `etc/nixos/configuration.nix` is the system configuration for my NixOS
 machine (NVIDIA prime, Plasma/sddm, pipewire + wireplumber tuning,
-steam/sunshine, home-manager for the user environment). Apply with
-`sudo nixos-rebuild switch`.
+steam/sunshine, home-manager for the user environment).
+
+**It is not stowed** (stow targets `$HOME`; `/etc/nixos` is managed
+manually). The repo copy is the source of truth — the live workflow is:
+
+1. Edit the repo copy, or `nixedit` (`sudoedit /etc/nixos/configuration.nix`)
+   for quick live changes, then sync back.
+2. `nixup` (`sudo nixos-rebuild switch`) to apply.
+
+`hardware-configuration.nix` stays machine-local and is intentionally not
+in this repo. `system.stateVersion` is kept at the install version (26.05)
+on purpose — bumping it opts into new-release defaults. The config is
+verified compatible with NixOS 26.11 "Zokor" (no release-note breaking
+change applies to it).
 
 [eww-ctl]: https://github.com/Dr-42/eww-ctl
