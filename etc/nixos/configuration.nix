@@ -190,7 +190,9 @@
       name = "imeye";
       genericName = "Image Viewer";
       comment = "Rust OpenGL image viewer";
-      exec = "/home/spandan/.cargo/bin/imeye-rs %F";
+      # %f (single local path), not %F (file URLs): imeye-rs does
+      # PathBuf::from(arg) with no file:// stripping, so URLs break it.
+      exec = "/home/spandan/.cargo/bin/imeye-rs %f";
       terminal = false;
       categories = [ "Graphics" "Viewer" ];
       mimeType = [
@@ -203,23 +205,26 @@
       ];
     };
 
+    # Default applications for images — user level (~/.config/mimeapps.list,
+    # generated read-only). The previous /etc/xdg/mimeapps.list version lost
+    # to any user-level mimeapps.list, which is where Plasma stores defaults,
+    # so Dolphin kept opening the old default instead of imeye.
+    xdg.mimeApps = {
+      enable = true;
+      defaultApplications = {
+        "image/jpeg" = "imeye.desktop";
+        "image/jpg" = "imeye.desktop";
+        "image/png" = "imeye.desktop";
+        "image/gif" = "imeye.desktop";
+        "image/bmp" = "imeye.desktop";
+        "image/tiff" = "imeye.desktop";
+        "image/x-sony-arw" = "imeye.desktop";
+      };
+    };
+
     home.enableNixpkgsReleaseCheck = false;
     home.stateVersion = "24.05";
   };
-
-  # ------------------------------------------------------------
-  # System-wide default applications
-  # ------------------------------------------------------------
-  environment.etc."xdg/mimeapps.list".text = ''
-    [Default Applications]
-    image/jpeg=imeye.desktop
-    image/jpg=imeye.desktop
-    image/png=imeye.desktop
-    image/gif=imeye.desktop
-    image/bmp=imeye.desktop
-    image/tiff=imeye.desktop
-    image/x-sony-arw=imeye.desktop
-  '';
 
   # ------------------------------------------------------------
   # Applications and services
