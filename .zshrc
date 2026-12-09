@@ -29,13 +29,13 @@ eval "$(starship init zsh)"
 
 # PATH configuration
 # Keep these for your local/rust/cargo tools
-export PATH="$PATH:/home/spandan/.local/bin"
-export INCLUDE="$INCLUDE:/home/spandan/.local/include"
-export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:/home/spandan/.local/lib"
-export PATH="$PATH:/home/spandan/.cargo/bin"
+export PATH="$PATH:${HOME}/.local/bin"
+export INCLUDE="$INCLUDE:${HOME}/.local/include"
+export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:${HOME}/.local/lib"
+export PATH="$PATH:${HOME}/.cargo/bin"
 
 # PNPM Configuration
-export PNPM_HOME="/home/spandan/.local/share/pnpm"
+export PNPM_HOME="${HOME}/.local/share/pnpm"
 case ":$PATH:" in
   *":$PNPM_HOME:"*) ;;
   *) export PATH="$PNPM_HOME:$PATH" ;;

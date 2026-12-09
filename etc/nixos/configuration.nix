@@ -25,7 +25,7 @@
 # For bluetooth gamepads and Nothing Phone v4l2loopback
   boot.extraModulePackages = [
     config.boot.kernelPackages.xpadneo
-      config.boot.kernelPackages.v4l2loopback
+    config.boot.kernelPackages.v4l2loopback
   ];
 
 # Load V4L2 loopback at boot for NovaMicro SLAM
@@ -175,6 +175,9 @@
 # HOME MANAGER CONFIGURATION
 # =======================================================
   home-manager.users.spandan = { pkgs, ... }: {
+    # Single source of neovim. The duplicate system-level definitions
+    # (top-level programs.neovim and the systemPackages override) were
+    # removed; this block owns the editor and its lua rocks (magick).
     programs.neovim = {
       enable = true;
       defaultEditor = true;
@@ -241,11 +244,6 @@
   programs.direnv = {
     enable = true;
     nix-direnv.enable = true; # Better caching for flakes
-  };
-
-  programs.neovim = {
-    enable = true;
-    defaultEditor = true;
   };
 
 # =======================================================
@@ -327,7 +325,6 @@
 # Editors & Shell Tools
 # ─────────────────────────────
       yazi
-      (neovim.override { extraLuaPackages = ps: [ ps.magick ]; })
       tree-sitter
       luarocks
       pandoc
@@ -441,7 +438,6 @@
 #    # Hyprland
 #    # ─────────────────────────────
       hyprland
-      eww
 
 # ─────────────────────────────
 # Android and Google Development
