@@ -1,8 +1,8 @@
 (defpoll gonger :interval "1s" "scripts/playgong.py")
-;; (defpoll getcss :interval "1m" "scripts/getcss.py")
+;; Initial CSS. getimage.py (10m poll) regenerates the theme from the
+;; current wallpaper via getcss.py and pushes it with `eww update getcss=...`.
 (defvar getcss ".bar { background-color: #000000; }")
 (defpoll getimage :interval "10m" `scripts/getimage.py`)
-;; Update getcss on change in image
 
 (defvar showcal false)
 (defvar showpowertray false)

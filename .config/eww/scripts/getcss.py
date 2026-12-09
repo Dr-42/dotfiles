@@ -1,7 +1,24 @@
 #!/usr/bin/env python3
+"""Emit the eww CSS theme extracted from the current wallpaper.
 
+The palette comes from Pylette, which is not packaged in nixpkgs — install
+it into your Python environment (pip/uv/pipx) or this script falls back to
+a static dark theme instead of crashing the bar.
+"""
+
+import glob
 import os
-from Pylette import extract_colors
+import sys
+
+# Pylette shipped as "Pylette" through v5 and as "pylette" from v6 on;
+# accept either, and degrade gracefully when neither is available.
+try:
+    from Pylette import extract_colors
+except ImportError:
+    try:
+        from pylette import extract_colors
+    except ImportError:
+        extract_colors = None
 
 
 def get_lightness(rgb):
@@ -50,25 +67,49 @@ def make_readable(fg, bg):
     return (fg, bg)
 
 
-# Get the wallpaper path from .cache/.wallpaper
+# Get the wallpaper path from .cache/.wallpaper (written by getimage.py)
 wallpaper_path = ""
 home = os.path.expanduser("~")
 try:
     with open(home + "/.cache/.wallpaper", "r") as f:
         wallpaper_path = f.read().strip()
 except FileNotFoundError:
-    wallpaper_path = home + "/dotfiles/Wallpapers/GLADOS.jpg"
+    pass
+
+if not wallpaper_path or not os.path.exists(wallpaper_path):
+    # Deterministic fallback: first entry of the wallpapers directory.
+    # (The old GLADOS.jpg fallback pointed at a file that no longer exists.)
+    candidates = sorted(glob.glob(os.path.join(home, "dotfiles/Wallpapers", "*")))
+    wallpaper_path = candidates[0] if candidates else ""
 
 # Get the wallpaper color
+colors = None
+if extract_colors is not None and wallpaper_path:
+    try:
+        colors = [
+            color.rgb
+            for color in extract_colors(
+                image=wallpaper_path,
+                palette_size=6,
+                resize=True,
+                mode="MC",
+                sort_mode="luminance",
+            )
+        ]
+    except Exception as e:
+        print(f"getcss: palette extraction failed ({e})", file=sys.stderr)
 
-colors = extract_colors(
-    image=wallpaper_path,
-    palette_size=6,
-    resize=True,
-    mode="MC",
-    sort_mode="luminance",
-)
-colors = [color.rgb for color in colors]
+if colors is None or len(colors) < 6:
+    # Static fallback palette — same slot roles as the extracted one
+    # (the Stormlight/Voidlight scheme from the pre-nix theme).
+    colors = [
+        (15, 20, 25),  # 0: bar background
+        (0, 191, 255),  # 1: accent (Stormlight)
+        (76, 76, 76),  # 2: secondary (Voidlight)
+        (18, 22, 28),  # 3: panel background
+        (0, 191, 255),  # 4: clock markers
+        (230, 230, 230),  # 5: text
+    ]
 
 dialcolor = "rgb({0}, {1}, {2})".format(
     255 - colors[0][0], 255 - colors[0][1], 255 - colors[0][2]

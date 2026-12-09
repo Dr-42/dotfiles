@@ -18,13 +18,18 @@ with open(os.path.expanduser("~/.cache/.wallpaper"), "w") as f:
     f.write(complete_path)
     f.close()
 
-# extract colors from the wallpaper
-css = subprocess.run(["scripts/getcss.py"], capture_output=True).stdout.decode("utf-8")
+# extract colors from the wallpaper (resolve getcss.py relative to this
+# script, not the caller's cwd)
+script_dir = os.path.dirname(os.path.abspath(__file__))
+css = subprocess.run(
+    [os.path.join(script_dir, "getcss.py")], capture_output=True
+).stdout.decode("utf-8")
 
 arg = f"getcss={css}"
 
-home = os.path.expanduser("~")
-eww_binary = os.path.join(home, ".local/bin/eww")
-subprocess.run([eww_binary, "update", arg])
+# Bare "eww": on NixOS it lives in the system profile (on PATH), not
+# ~/.local/bin — the old hardcoded path made every theme update fail
+# silently after the nix migration.
+subprocess.run(["eww", "update", arg])
 
 print(complete_path)

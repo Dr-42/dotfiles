@@ -12,6 +12,7 @@ systemd services, Kvantum themes, and the NixOS system configuration.
 | `.config/hypr` | Hyprland, hypridle, modular keybinds (`hyprmain_src/`) |
 | `.config/kitty` | Kitty terminal |
 | `.config/eww` | eww bar, widgets, and python scripts |
+| `.config/end-rs` | [end-rs][end-rs] notification daemon config (feeds the eww notification widgets) |
 | `.config/waybar` | waybar config (alternate bar) |
 | `.config/alacritty`, `.config/wezterm` | other terminal configs |
 | `.config/dunst`, `.config/wofi`, `.config/mpv`, `.config/starship.toml`, … | the rest |

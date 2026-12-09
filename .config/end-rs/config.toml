@@ -1,0 +1,46 @@
+# end-rs configuration — https://github.com/Dr-42/end-rs
+#
+# Stowed to ~/.config/end-rs/config.toml, where end-rs reads it on every
+# invocation. This file must stay COMPLETE: end-rs deserializes the whole
+# struct and panics on missing keys, so do not prune fields. Anything not
+# overridden here keeps end-rs's built-in default, which already matches
+# the window/widget/var names in ~/.config/eww/srcs/end.yuck
+# (notification-frame/history-frame/reply-frame, end-notification/
+# end-history/end-reply, end-notifications/end-histories/end-replies).
+
+# NixOS: eww lives in the system profile (on PATH), not ~/.local/bin.
+# The default (~/.local/bin/eww) made every eww call from end-rs fail
+# silently after the nix migration.
+eww_binary_path = "eww"
+
+# Icon lookup locations: NixOS system profile first, then FHS paths.
+icon_dirs = [
+  "/run/current-system/sw/share/icons",
+  "/usr/share/icons",
+  "/usr/share/pixmaps",
+]
+icon_theme = "Adwaita"
+icon_size = 64
+
+eww_notification_window = "notification-frame"
+eww_notification_widget = "end-notification"
+eww_notification_var = "end-notifications"
+eww_history_window = "history-frame"
+eww_history_widget = "end-history"
+eww_history_var = "end-histories"
+eww_reply_window = "reply-frame"
+eww_reply_widget = "end-reply"
+eww_reply_var = "end-replies"
+eww_reply_text = "end-reply-text"
+eww_dnd_var = "end-dnd"
+persistent_dnd = false
+max_notifications = 10
+notification_orientation = "v"
+
+# Keep the notification history frame fed (default: false).
+update_history = true
+
+[timeout]
+low = 5
+normal = 10
+critical = 0

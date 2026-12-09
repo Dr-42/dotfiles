@@ -4,6 +4,9 @@
 (defvar end-histories '')
 (defvar end-replies '')
 (defvar end-reply-text '')
+;; end-rs pushes dnd state here (`end-rs dnd toggle`); without this defvar
+;; the update fails and dnd control is dead.
+(defvar end-dnd false)
 
 (defwindow notification-frame
   :monitor 0
