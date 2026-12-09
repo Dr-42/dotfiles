@@ -358,6 +358,7 @@
     ripgrep
     fd
     bat
+    chafa # telescope image previews (preview.mime_hook in the nvim config)
     bubblewrap
     socat
     cudaPackages.cudatoolkit

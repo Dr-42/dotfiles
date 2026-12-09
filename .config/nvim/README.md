@@ -15,6 +15,10 @@ Lazy-loaded config under `lua/spandan/`, entry point `init.lua`.
 - For `.lean` files: the Lean 4 toolchain via [elan](https://github.com/leanprover/elan)
   (`lean`/`lake` on PATH — `.zshrc` adds `~/.elan/bin`); lean.nvim lazy-loads
   on `*.lean` and brings the infoview, abbreviations, and `:Telescope loogle`
+- For markdown previews (`<leader>md`): vellum.nvim renders mermaid/D2 and
+  math as images — needs Node.js ≥ 20 and a kitty/ghostty terminal; lazy
+  builds its diagram renderer (npm ci + headless Chrome) on install
+- `chafa` (system package) for telescope's in-terminal image previews
 
 [ts-cli]: https://github.com/tree-sitter/tree-sitter/blob/master/crates/cli/README.md
 

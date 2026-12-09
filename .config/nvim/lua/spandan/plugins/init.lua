@@ -26,4 +26,5 @@ return {
 	-- require("spandan.plugins.ollama-copilot"),
 	require("spandan.plugins.parinfer"),
 	require("spandan.plugins.lean"),
+	require("spandan.plugins.vellum"),
 }
