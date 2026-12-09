@@ -19,6 +19,19 @@
 				(eventbox 
 					:css getcss
 					:class "powertray-button"
+					:onclick "${powertray} lock"
+					:valign "center"
+					:halign "center"
+					:vexpand true
+					:hexpand true
+					:tooltip "Lock"
+					(label
+						:css getcss
+						:class "powertray-button"
+						:text "󰌾"))
+				(eventbox 
+					:css getcss
+					:class "powertray-button"
 					:onclick "${powertray} sleep"
 					:valign "center"
 					:halign "center"
