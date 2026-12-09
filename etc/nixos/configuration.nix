@@ -184,6 +184,8 @@
       vimAlias = true;
       extraLuaPackages = ps: [ ps.magick ];
       extraPackages = with pkgs; [ imagemagick xclip wl-clipboard ];
+      withPython3 = true;  # keep the python provider explicit (hm flipped these defaults)
+      withRuby = false;     # lua-only config; silences the hm default-change warning
     };
 
     xdg.desktopEntries.imeye = {
@@ -268,10 +270,10 @@
     expat
     wayland
     libxkbcommon
-    xorg.libX11
-    xorg.libXcursor
-    xorg.libXi
-    xorg.libXrandr
+    libx11
+    libxcursor
+    libxi
+    libxrandr
   ];
 
   programs.direnv = {
@@ -282,9 +284,11 @@
   documentation.enable = true;
   documentation.man.enable = true;
   documentation.dev.enable = true;
-  documentation.man.generateCaches = true;
+  documentation.man.cache.enable = true; # renamed from documentation.man.generateCaches
 
-  programs.adb.enable = true;
+  # programs.adb removed: dead in nixpkgs 26.11 (systemd 258 handles uaccess
+  # rules automatically; the module asserts if set). adb comes from
+  # android-tools in systemPackages instead.
 
   environment.systemPackages = with pkgs; [
     tree
@@ -314,16 +318,16 @@
     gtop
     tmux
     jq
-    freerdp3
+    freerdp
     iproute2
     libnotify
     yazi
     tree-sitter
     luarocks
     pandoc
-    texlive.combined.scheme-small
+    texliveSmall # top-level scheme; texlive.combined.* is deprecated (removal in 27.05)
     typst
-    wkhtmltopdf-bin
+    wkhtmltopdf
     poppler-utils
     flatpak
     appimage-run
@@ -347,7 +351,7 @@
     rustup
     elan
     go
-    nodePackages.nodejs
+    nodejs
     lua
     jdk
     ollama-cuda
@@ -379,11 +383,11 @@
     vlc
     obs-studio
     obsidian
-    protonvpn-gui
+    proton-vpn
     qbittorrent
     telegram-desktop
     v4l-utils
-    youtube-music
+    pear-desktop # renamed from youtube-music
     calibre
     yt-dlp
     hollywood
@@ -401,6 +405,7 @@
     hyprland
     hyprlock # screen lock for the hypridle listeners
     android-studio
+    android-tools # adb (replaces the removed programs.adb module)
     scrcpy
     google-cloud-sdk
     lua-language-server
@@ -417,7 +422,7 @@
 
   fonts.packages = with pkgs; [
     noto-fonts
-    noto-fonts-emoji
+    noto-fonts-color-emoji
     fira-code
     nerd-fonts.jetbrains-mono
   ];
