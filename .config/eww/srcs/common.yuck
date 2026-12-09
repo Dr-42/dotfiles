@@ -1,8 +1,10 @@
-(defpoll gonger :interval "1s" "scripts/playgong.py")
-;; Initial CSS. getimage.py (10m poll) regenerates the theme from the
-;; current wallpaper via getcss.py and pushes it with `eww update getcss=...`.
+(defpoll gonger :interval "1s" "$HOME/.cargo/bin/eww-ctl playgong")
+;; Initial CSS. The `getimage` poll (10m) runs `eww-ctl getimage`, which
+;; picks a random wallpaper, extracts the palette (OpenCL k-means), pushes
+;; the theme with `eww update getcss=...`, and regenerates wofi/style.css.
+;; Build eww-ctl from https://github.com/Dr-42/eww-ctl (cargo) if missing.
 (defvar getcss ".bar { background-color: #000000; }")
-(defpoll getimage :interval "10m" `scripts/getimage.py`)
+(defpoll getimage :interval "10m" `$HOME/.cargo/bin/eww-ctl getimage`)
 
 (defvar showcal false)
 (defvar showpowertray false)

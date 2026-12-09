@@ -11,7 +11,7 @@ systemd services, Kvantum themes, and the NixOS system configuration.
 | `.config/helix` | Helix editor config + themes |
 | `.config/hypr` | Hyprland, hypridle, modular keybinds (`hyprmain_src/`) |
 | `.config/kitty` | Kitty terminal |
-| `.config/eww` | eww bar, widgets, and python scripts |
+| `.config/eww` | eww bar + widgets; the script layer is [eww-ctl][eww-ctl] (Rust) |
 | `.config/end-rs` | [end-rs][end-rs] notification daemon config (feeds the eww notification widgets) |
 | `.config/waybar` | waybar config (alternate bar) |
 | `.config/alacritty`, `.config/wezterm` | other terminal configs |
@@ -58,3 +58,5 @@ Requirements beyond nvim itself: a C compiler, `tar`, `curl`, and
 machine (NVIDIA prime, Plasma/sddm, pipewire + wireplumber tuning,
 steam/sunshine, home-manager for the user environment). Apply with
 `sudo nixos-rebuild switch`.
+
+[eww-ctl]: https://github.com/Dr-42/eww-ctl
