@@ -38,6 +38,7 @@ export PATH="$PATH:${HOME}/.local/bin"
 export INCLUDE="$INCLUDE:${HOME}/.local/include"
 export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:${HOME}/.local/lib"
 export PATH="$PATH:${HOME}/.cargo/bin"
+export PATH="$PATH:${HOME}/.elan/bin" # lean toolchain shims (lean.nvim)
 
 # PNPM Configuration
 export PNPM_HOME="${HOME}/.local/share/pnpm"

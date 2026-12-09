@@ -25,4 +25,5 @@ return {
 	-- require("spandan.plugins.hardtime"),
 	-- require("spandan.plugins.ollama-copilot"),
 	require("spandan.plugins.parinfer"),
+	require("spandan.plugins.lean"),
 }

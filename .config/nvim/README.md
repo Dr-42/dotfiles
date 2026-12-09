@@ -12,6 +12,9 @@ Lazy-loaded config under `lua/spandan/`, entry point `init.lua`.
 - A Nerd Font
 - Optional, depending on what you use: `mpv`, `pandoc` + a Zotero CSL setup,
   `cargo` (parinfer-rust), `make` (telescope-fzf-native)
+- For `.lean` files: the Lean 4 toolchain via [elan](https://github.com/leanprover/elan)
+  (`lean`/`lake` on PATH — `.zshrc` adds `~/.elan/bin`); lean.nvim lazy-loads
+  on `*.lean` and brings the infoview, abbreviations, and `:Telescope loogle`
 
 [ts-cli]: https://github.com/tree-sitter/tree-sitter/blob/master/crates/cli/README.md
 
