@@ -1,6 +1,10 @@
+# zshrc — shared by Arch Linux and NixOS.
+# OS-specific bits are guarded: NixOS wires zsh plugins and paths
+# system-wide via programs.zsh; Arch gets them from pacman/AUR.
+
 # Clear screen on start
 clear
-fastfetch
+command -v fastfetch >/dev/null 2>&1 && fastfetch
 
 # Shell Options
 setopt CORRECT
@@ -16,16 +20,17 @@ export EDITOR="nvim"
 # - Neovim
 alias vim='nvim'
 
-# - NixOS Management
-alias nixedit='sudoedit /etc/nixos/configuration.nix'
-alias nixup='sudo nixos-rebuild switch'
+# - NixOS Management (only defined where nixos-rebuild exists)
+if command -v nixos-rebuild >/dev/null 2>&1; then
+  alias nixedit='sudoedit /etc/nixos/configuration.nix'
+  alias nixup='sudo nixos-rebuild switch'
+fi
 
 # - Eza as ls replacement
-alias ls='eza --icons --group-directories-first' 
+alias ls='eza --icons --group-directories-first'
 
-# Initialize starship
-eval "$(starship init zsh)"
-
+# Initialize starship (if installed)
+command -v starship >/dev/null 2>&1 && eval "$(starship init zsh)"
 
 # PATH configuration
 # Keep these for your local/rust/cargo tools
@@ -50,6 +55,17 @@ SAVEHIST=100000
 bindkey '\e[H'  beginning-of-line
 bindkey '\e[F'  end-of-line
 bindkey '\e[3~' delete-char
+
+# zsh plugins — NixOS sources these system-wide via programs.zsh
+# (autosuggestions + syntax highlighting); on Arch, pacman installs them
+# under /usr/share/zsh/plugins and they must be sourced here. Syntax
+# highlighting goes last.
+for _plug in \
+  /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh \
+  /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh; do
+  [[ -r "$_plug" ]] && source "$_plug"
+done
+unset _plug
 
 # Neo Agentic Shell Bridge
 neo() {
