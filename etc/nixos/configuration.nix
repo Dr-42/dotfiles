@@ -205,10 +205,13 @@
       ];
     };
 
-    # Default applications for images — user level (~/.config/mimeapps.list,
-    # generated read-only). The previous /etc/xdg/mimeapps.list version lost
-    # to any user-level mimeapps.list, which is where Plasma stores defaults,
-    # so Dolphin kept opening the old default instead of imeye.
+    # Default applications for images. home-manager generates this read-only
+    # at ~/.local/share/applications/mimeapps.list (all hm versions since
+    # 24.05 use xdg.dataFile here). The previous /etc/xdg/mimeapps.list
+    # version lost to any user-level mimeapps.list, which is where Plasma
+    # stores defaults, so Dolphin kept opening the old default instead of
+    # imeye. Post-switch check: if ~/.config/mimeapps.list exists with
+    # competing image entries (System Settings writes it), remove those.
     xdg.mimeApps = {
       enable = true;
       defaultApplications = {
