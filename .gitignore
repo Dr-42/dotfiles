@@ -2,3 +2,6 @@
 .config/hypr/hyprpaper.conf.bak
 .config/eww/scripts/__pycache__
 .config/helix/runtime
+
+# Generated spell files
+.config/nvim/spell/*.spl
