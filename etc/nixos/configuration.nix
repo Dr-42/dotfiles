@@ -364,7 +364,11 @@
     chafa # telescope image previews (preview.mime_hook in the nvim config)
     bubblewrap
     socat
-    cudaPackages.cudatoolkit
+    # cudaPackages.cudatoolkit removed: /nix lives on the 256GB OS partition
+    # and merged CUDA 13.5 alone is 10-20GB of store paths (unfree, so not
+    # in cache.nixos.org — it got repackaged locally on every upgrade,
+    # filling the disk). CUDA dev happens in a dev shell / NDK / ollama-cuda
+    # instead, none of which need the standalone toolkit.
     wine
     winetricks
     samba
