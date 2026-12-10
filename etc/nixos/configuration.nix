@@ -11,7 +11,8 @@
   # ------------------------------------------------------------
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
-  boot.loader.systemd-boot.configurationLimit = 5;
+  # 256GB OS partition hosts /nix — keep only current+previous generations.
+  boot.loader.systemd-boot.configurationLimit = 2;
 
   # ------------------------------------------------------------
   # Kernel and kernel modules
@@ -250,10 +251,12 @@
     auto-optimise-store = true;
   };
 
+  # Daily GC with 3-day retention: this system's generations are tens of GB
+  # each and /nix lives on the 256GB OS partition.
   nix.gc = {
     automatic = true;
-    dates = "weekly";
-    options = "--delete-older-than 7d";
+    dates = "daily";
+    options = "--delete-older-than 3d";
   };
 
   programs.nix-ld.enable = true;
