@@ -95,6 +95,8 @@
     };
   };
 
+  systemd.coredump.enable = false;
+
   # ------------------------------------------------------------
   # NVIDIA
   # ------------------------------------------------------------
@@ -133,10 +135,10 @@
 
   # Cap the persistent journal: it grew to 70G on the 256GB OS partition
   # (NixOS keeps /var/log/journal by default; nothing capped it).
-  services.journald.extraConfig = ''
-    SystemMaxUse=500M
-    RuntimeMaxUse=200M
-  '';
+  # services.journald.extraConfig = ''
+  #   SystemMaxUse=500M
+  #   RuntimeMaxUse=200M
+  # '';
 
   # ------------------------------------------------------------
   # Audio
